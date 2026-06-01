@@ -2,64 +2,95 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Http\Request;
 
 class RegistrationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return Registration::with([
+            'user',
+            'event'
+        ])->get();
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store($eventId)
     {
-        //
+        $event = Event::findOrFail($eventId);
+
+        $registeredCount = Registration::where(
+            'event_id',
+            $eventId
+        )->count();
+
+        if ($registeredCount >= $event->capacity) {
+
+            return response()->json([
+                'message' => 'No hay cupos disponibles'
+            ], 400);
+
+        }
+
+        $exists = Registration::where(
+            'user_id',
+            auth()->id()
+        )
+        ->where(
+            'event_id',
+            $eventId
+        )
+        ->exists();
+
+        if ($exists) {
+
+            return response()->json([
+                'message' => 'Ya estás inscrito'
+            ], 400);
+
+        }
+
+        $registration = Registration::create([
+            'user_id' => auth()->id(),
+            'event_id' => $eventId
+        ]);
+
+        return response()->json(
+            $registration,
+            201
+        );
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function destroy($eventId)
     {
-        //
+        Registration::where(
+            'user_id',
+            auth()->id()
+        )
+        ->where(
+            'event_id',
+            $eventId
+        )
+        ->delete();
+
+        return response()->json([
+            'message' => 'Inscripción cancelada'
+        ]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Registration $registration)
+    public function markAttendance($registrationId)
     {
-        //
-    }
+        $registration = Registration::findOrFail(
+            $registrationId
+        );
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Registration $registration)
-    {
-        //
-    }
+        $registration->attended = true;
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Registration $registration)
-    {
-        //
-    }
+        $registration->save();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Registration $registration)
-    {
-        //
+        return response()->json([
+            'message' => 'Asistencia registrada'
+        ]);
     }
 }
