@@ -6,8 +6,20 @@ use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Http\Request;
 
+/**
+ * Controlador de inscripciones.
+ *
+ * Administra la lista general de inscripciones, la creación,
+ * cancelación y el registro de asistencia.
+ */
 class RegistrationController extends Controller
 {
+    /**
+     * Listar inscripciones.
+     *
+     * Devuelve todas las inscripciones con la información
+     * del usuario y el evento relacionado.
+     */
     public function index()
     {
         return Registration::with([
@@ -16,6 +28,12 @@ class RegistrationController extends Controller
         ])->get();
     }
 
+    /**
+     * Registrar inscripción.
+     *
+     * Comprueba disponibilidad de cupos y evita inscripciones
+     * duplicadas antes de crear el registro.
+     */
     public function store($eventId)
     {
         $event = Event::findOrFail($eventId);
@@ -33,6 +51,7 @@ class RegistrationController extends Controller
 
         }
 
+        // Validar que el usuario no esté ya inscrito
         $exists = Registration::where(
             'user_id',
             auth()->id()
@@ -62,6 +81,12 @@ class RegistrationController extends Controller
         );
     }
 
+    /**
+     * Cancelar inscripción.
+     *
+     * Elimina la inscripción del usuario autenticado
+     * para el evento especificado.
+     */
     public function destroy($eventId)
     {
         Registration::where(
@@ -79,6 +104,12 @@ class RegistrationController extends Controller
         ]);
     }
 
+    /**
+     * Registrar asistencia de participante.
+     *
+     * Marca la inscripción como asistida en la tabla
+     * de inscripciones.
+     */
     public function markAttendance($registrationId)
     {
         $registration = Registration::findOrFail(

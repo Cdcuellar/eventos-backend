@@ -7,7 +7,10 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Incorporación del campo role.
+     *
+     * Añade el rol de usuario para distinguir entre
+     * administradores y participantes.
      */
     public function up(): void
     {

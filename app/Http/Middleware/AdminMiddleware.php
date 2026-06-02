@@ -6,6 +6,12 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Middleware de verificación de administrador.
+ *
+ * Restringe el acceso a rutas exclusivas para usuarios
+ * con el rol admin y responde con 403 cuando no se cumple.
+ */
 class AdminMiddleware
 {
     public function handle(

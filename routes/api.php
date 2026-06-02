@@ -10,6 +10,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// Rutas públicas
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
@@ -21,6 +22,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/events/{event}', [EventController::class, 'show']);
 
+    // Rutas administrativas
     Route::middleware('admin')->group(function () {
 
         Route::get(
@@ -55,6 +57,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     });
 
+    // Rutas de inscripción
     Route::post(
         '/events/{event}/register',
         [RegistrationController::class, 'store']

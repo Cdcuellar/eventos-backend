@@ -7,7 +7,10 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Creación de tabla registrations.
+     *
+     * Contiene las inscripciones de usuarios a eventos
+     * y evita duplicados por usuario-evento.
      */
     public function up(): void
     {

@@ -8,8 +8,20 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * Controlador de autenticación de API.
+ *
+ * Maneja el registro, inicio de sesión y cierre de sesión
+ * mediante tokens Sanctum.
+ */
 class AuthController extends Controller
 {
+    /**
+     * Registro de usuarios.
+     *
+     * Crea un nuevo usuario con rol participant y emite
+     * un token de acceso de Sanctum.
+     */
     public function register(Request $request)
     {
         $request->validate([
@@ -33,6 +45,12 @@ class AuthController extends Controller
         ], 201);
     }
 
+    /**
+     * Inicio de sesión.
+     *
+     * Valida las credenciales del usuario y emite
+     * un token de acceso si el ingreso es correcto.
+     */
     public function login(Request $request)
     {
         if (!Auth::attempt($request->only('email', 'password'))) {
@@ -51,6 +69,11 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * Cierre de sesión.
+     *
+     * Revoca todos los tokens del usuario autenticado.
+     */
     public function logout(Request $request)
     {
         $request->user()->tokens()->delete();

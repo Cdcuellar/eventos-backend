@@ -7,7 +7,10 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Incorporación del campo attended.
+     *
+     * Agrega un indicador para saber si el participante
+     * asistió al evento.
      */
    public function up(): void
     {

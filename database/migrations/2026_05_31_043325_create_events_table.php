@@ -7,7 +7,10 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Creación de tabla events.
+     *
+     * Define los campos principales que describen
+     * cada evento y la referencia al usuario creador.
      */
     public function up(): void
     {

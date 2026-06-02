@@ -7,10 +7,19 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Registration;
 
+/**
+ * Controlador de eventos.
+ *
+ * Proporciona operaciones CRUD para eventos,
+ * junto con la consulta de estadísticas generales.
+ */
 class EventController extends Controller
 {
     /**
-     * Mostrar todos los eventos
+     * READ: Listar eventos.
+     *
+     * Recupera todos los eventos con la relación de creador
+     * y las inscripciones actuales.
      */
     public function index()
     {
@@ -39,6 +48,12 @@ class EventController extends Controller
     /**
      * Crear un evento
      */
+    /**
+     * CREATE: Crear evento.
+     *
+     * Valida los datos de entrada y guarda un nuevo evento
+     * creado por el usuario autenticado.
+     */
     public function store(Request $request)
     {
         $request->validate([
@@ -62,7 +77,7 @@ class EventController extends Controller
     }
 
     /**
-     * Mostrar un evento específico
+     * READ: Consultar evento individual.
      */
     public function show(Event $event)
     {
@@ -71,6 +86,12 @@ class EventController extends Controller
 
     /**
      * Actualizar un evento
+     */
+    /**
+     * UPDATE: Modificar evento.
+     *
+     * Actualiza los datos del evento con la información
+     * enviada desde el cliente.
      */
     public function update(Request $request, Event $event)
     {
@@ -94,7 +115,7 @@ class EventController extends Controller
     }
 
     /**
-     * Eliminar un evento
+     * DELETE: Eliminar evento.
      */
     public function destroy(Event $event)
     {
@@ -104,6 +125,13 @@ class EventController extends Controller
             'message' => 'Evento eliminado correctamente'
         ]);
     }
+
+    /**
+     * Obtener estadísticas generales.
+     *
+     * Retorna totales de eventos, usuarios e inscripciones
+     * para que el administrador pueda monitorear el sistema.
+     */
     public function stats()
     {
         return response()->json([

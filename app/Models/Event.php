@@ -4,6 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Modelo de eventos.
+ *
+ * Representa los eventos que pueden ser creados por
+ * administradores y consultados por los participantes.
+ */
 class Event extends Model
 {
     protected $fillable = [

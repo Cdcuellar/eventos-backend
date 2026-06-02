@@ -11,6 +11,16 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+/**
+ * Modelo de usuarios de la aplicación.
+ *
+ * Gestiona los datos básicos del usuario y
+ * habilita tokens API mediante Sanctum.
+ *
+ * Roles disponibles:
+ * - admin: usuario con permisos de gestión.
+ * - participant: usuario regular inscrito a eventos.
+ */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
